@@ -1,6 +1,14 @@
 # Welcome to the pxit-tools wiki!
 
-PXIT-tools is a suite of tools that supports a telecommunications technology that broadcasts interactive web sites using coded television images. Pixel stream information transfer, PXIT, converts files into a stream of television images.  The images are part of a television program. A television receiver delivers the stream to software that converts the stream back into the original file. 
+PXIT-tools is a suite of tools that supports a telecommunications technology that broadcasts interactive web sites using coded television images. 
+
+The basic concept is that the information stored in a file can be converted into a set of computer-generated images.  No information is lost in the conversion process.  Only the format of the information is changed.  Specifically, the software 'pxit-encoder' takes an user-specified input file and converts it into a set of graphic image files. Then open source software (ffmpeg) converts the image files into an mp4 video file.  Each image becomes a frame of video.  The resulting video file is burned onto a DVD using open source software.
+
+
+
+Pixel stream information transfer, PXIT, converts files into a stream of television images.  The images are part of a television program. A television receiver delivers the stream to software that converts the stream back into the original file. 
+
+
 
 The software is delivered as C++ source code, a BASH shell script, and a makefile which builds three executable programs:
 * pxit-encoder  - converts a file into a numbered sequence of image files
