@@ -14,7 +14,7 @@ The DVD could be used by a television station to air a program or commercial.  A
 A television receiver that picks up the broadcast and outputs the video signal to a USB video capture device.  The capture device converts the signal to a sequence of digital images that it writes to software using a USB port and delivers to 'pxit-decoder'.
 
 #### Decoding Video
-The program 'pxit-decoder' reads digital images from the USB port. Theoretically, each image would be an exact copy of an image produced by pxit-encoder.  In reality the decoder operates on approximations of the source images.  The decoder examines the precise colors of the received images.  The original images are created in four colors using pure red, white, blue, and green.  The decoder [corrects](https://github.com/pxitgit/pxit-tools/wiki/PXIT-color-correction) the received colors into one of these four choices.
+The program [pxit-decoder](https://github.com/pxitgit/pxit-tools/wiki/pxit-encoder) reads digital images from the USB port. Theoretically, each image would be an exact copy of an image produced by pxit-encoder.  In reality the decoder operates on approximations of the source images.  The decoder examines the precise colors of the received images.  The original images are created in four colors using pure red, white, blue, and green.  The decoder corrects the received colors into one of these four choices.
 
 ## Installing and Building the Software
 The software is delivered as C++ source code, a BASH shell script, and a makefile which builds three executable programs:
@@ -22,7 +22,10 @@ The software is delivered as C++ source code, a BASH shell script, and a makefil
 * pxit-decoder  - converts a sequence of images into a file
 * pxitscope     - diagnostic tool to examine the data encoded in a single image
 
-It was developed and tested on Arch Linux but should work with any distribution
+It was developed and tested on Arch Linux but should work with any Linux distribution.  Type the following at a command prompt:
+
+
+pxit-encoder and pxitscope 
 
 The software has to be compiled from source code.
 99999999999999999999999999999999999999999999
