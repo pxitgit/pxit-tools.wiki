@@ -13,7 +13,8 @@ The DVD could be used by a television station to air a program or commercial.  A
 A television receiver that picks up the broadcast and outputs the video signal to a USB video capture device.  The capture device converts the signal to a sequence of digital images that it writes to software using a USB port and delivers to 'pxit-decoder'.
 
 ### Decoding Video
-The program 'pxit-decoder' reads digital images from the USB port. Theoretically, each image would be an exact copy of an image produced by pxit-encoder. 
+The program 'pxit-decoder' reads digital images from the USB port. Theoretically, each image would be an exact copy of an image produced by pxit-encoder.  In reality the decoder operates on approximations of the source images.  The decoder examines the precise colors of the received images.  The original images are created in four colors using pure red, white, blue, and green.  The decoder corrects the received colors into one of these four choices.
+
 
 
 99999999999999999999999999999999999999999999
