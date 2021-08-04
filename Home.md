@@ -2,7 +2,21 @@
 
 PXIT-tools is a suite of tools that supports a telecommunications technology that broadcasts interactive web sites using coded television images. 
 
-The basic concept is that the information stored in a file can be converted into a set of computer-generated images.  No information is lost in the conversion process.  Only the format of the information is changed.  Specifically, the software 'pxit-encoder' takes an user-specified input file and converts it into a set of graphic image files. Then open source software (ffmpeg) converts the image files into an mp4 video file.  Each image becomes a frame of video.  The resulting video file is burned onto a DVD using open source software.
+The basic concept is that the information stored in a file can be converted into a set of computer-generated images.  No information is lost in the conversion process.  Only the format of the information is changed.  
+
+### Creating Video
+The program 'pxit-encoder' takes an user-specified input file and converts it into a set of graphic image files. Then open source software (ffmpeg) converts the image files into a video file.  Each image becomes a frame of video.  The resulting video file is burned onto a DVD using open source software. Thus, information in the user-selected file is now stored on the DVD as a sequence of video frames. The advantage of this technique is that the information can be easily broadcast using television.  
+
+### Delivering Video
+The DVD could be used by a television station to air a program or commercial.  Although the video would look unusual to television viewers it would meet the same technical standards as other broadcast content.  By broadcasting the video, the television station would also be broadcasting the information in the user-specified input file.
+
+A television receiver that picks up the broadcast and outputs the video signal to a USB video capture device.  The capture device converts the signal to a sequence of digital images that it writes to software using a USB port and delivers to 'pxit-decoder'.
+
+### Decoding Video
+The program 'pxit-decoder' reads digital images from the USB port. Each image is a frame of video.  
+
+
+99999999999999999999999999999999999999999999
 
 
 
