@@ -1,0 +1,1 @@
+Describe how received colors are corrected.
