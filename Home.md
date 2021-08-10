@@ -1,53 +1,61 @@
-# Welcome to the pxit-tools wiki!
+# Welcome to the PXIT wiki!
 
-PXIT-tools is a suite of tools that supports a telecommunications technology that broadcasts interactive web sites using coded television images. 
+"Pixel stream information transfer" (PXIT) is a telecommunications technology that broadcasts interactive web sites using television. It can broadcast broadband content to people who don't have broadband access. 
+
+This wiki describes an end-to-end demonstration that uses analog television channel 3 to deliver a web site.  It describes how the software developed by the PXIT project can be installed, run, and tested.  It also describes equipment and software used for the demonstration.
 
 ## Overview
-The basic concept is that the information stored in a file can be converted into a set of computer-generated images.  No information is lost in the conversion process.  Only the format of the information is changed.  
+Information can be stored in many forms. Software (pxit-encoder) converts the information in a user-selected file into a set of color images. The images are converted to video and burned onto a DVD. The DVD can be played on a device that produces an analog video output which is input to a video modulator producing a television signal on channel 3.
 
-#### Creating Video
-The program 'pxit-encoder' takes an user-specified input file and converts it into a set of graphic image files. Then open source software (ffmpeg) converts the image files into a video file.  Each image becomes a frame of video.  The resulting video file is burned onto a DVD using open source software. Thus, information in the user-selected file is now stored on the DVD as a sequence of video frames. The advantage of this technique is that the information can be easily broadcast using television.  
 
-#### Delivering Video
-The DVD could be used by a television station to air a program or commercial.  Although the video would look unusual to television viewers it would meet the same technical standards as other broadcast content.  By broadcasting the video, the television station would also be broadcasting the information in the user-specified input file.
+A table-top television network, consisting of only a single length of coaxial cable, carries the RF signal from the modulator to a television receive. The receiver converts the RF signal into analog video output that is connected to a capture device. The capture device connects to a USB port on a computer and delivers a stream of digital images. Software (pxit-capture) that converts the image stream back into a copy of pxit-encoder's user-selected file.
 
-A television receiver that picks up the broadcast and outputs the video signal to a USB video capture device.  The capture device converts the signal to a sequence of digital images that it writes to software using a USB port and delivers to 'pxit-decoder'.
+### Steps Required to Broadcast Data
+The purpose of pxit technology to transfer information by broadcasting computer files. This can be accomplished by the following steps:
+
+1. pxit-encoder converts a user-selected file into a set of image files.
+2. The image files are converted into a video file.
+3. The video file is transferred to a television broadcast station (uploaded or by physical media)
+4. The broadcast station "airs" the video
+5. A TV receiver picks up the broadcast with its video output connected to a USB capture device
+6. pxit-capture receives a stream of digital images from the capture device and creates a copy of the user-selected file
+
+
+
+
 
 #### Decoding Video
-The program [pxit-decoder](https://github.com/pxitgit/pxit-tools/wiki/pxit-encoder) reads digital images from the USB port. Theoretically, each image would be an exact copy of an image produced by pxit-encoder.  In reality the decoder operates on approximations of the source images.  The decoder examines the precise colors of the received images.  The original images are created in four colors using pure red, white, blue, and green.  The decoder corrects the received colors into one of these four choices.
+The program [pxit-capture](https://github.com/pxitgit/pxit-tools/wiki/pxit-capture) receives a stream digital images from a USB port. Theoretically, each image would be an exact copy of an image produced by pxit-encoder.  In reality the decoder operates on approximations of the source images.  The decoder examines the precise colors of the received images.  The original images are created in four colors using pure red, white, blue, and green.  The decoder corrects the received colors into one of these four choices.  It derives a file transfer packet from the colors and performs a checksum calculation.  Payload information from valid packets is used to recreate the user-selected file.
+
+#### One Way File Transfer Protocol
+pxit-encoder and pxit-capture are the sender and receiver in a one-way file transfer protocol. Each frame of video represents one data packet.  THe packet contains a header, a checksum, and a payload carrying information from the file being transferred.  There is no session establishment. pxit-capture analyzes 30 frames of video per second whenever it is running and rejects frames bad checksums. The header contains the length of the file being transferred. The software detects a new file whenever the length in the packet header changes.
 
 ## Installing and Building the Software
-The software is delivered as C++ source code, a BASH shell script, and a makefile which builds three executable programs:
-* pxit-encoder  - converts a file into a numbered sequence of image files
-* pxit-decoder  - converts a sequence of images into a file
-* pxitscope     - diagnostic tool to examine the data encoded in a single image
 
-It was developed and tested on Arch Linux but should work with any Linux distribution.  Type the following at a command prompt:
+The software can be built from source files on a Linux-based system with the GNU g++ compiler and the make utility.
 
+1. Use a web browser and go to the pxit-tools repository on  [GitHub](https://github.com/pxitgit/pxit-tools)
+2. Click on the green CODE button and select Download Zip. 
+3. Extract the contents of the downloaded zip file into a directory
+4. Change to that directory and type 'make'
 
-pxit-encoder and pxitscope 
+The makefile included in the zip file will create the following executable programs in a subdirectory named 'bin':
 
-The software has to be compiled from source code.
-99999999999999999999999999999999999999999999
-
-
-
-Pixel stream information transfer, PXIT, converts files into a stream of television images.  The images are part of a television program. A television receiver delivers the stream to software that converts the stream back into the original file. 
+-  [pxit-encoder](https://github.com/pxitgit/pxit-tools/wiki/pxit-encoder)
+-  [pxit-capture](https://github.com/pxitgit/pxit-tools/wiki/pxit-capture)
+-  [pxit-scope](https://github.com/pxitgit/pxit-tools/wiki/pxit-scope)
+ 
 
 
+## End-to-end Demonstration of PXIT Technology
+
+The pxit file transfer protocol preserves the length and the contents of the user-selected file but it does not preserve filenames. To overcome this we transfer only compressed archives. The name of the archive is lost but the filenames and directories within the archive are preserved. 
+
+#### Creating Video
+The program [pxit-encoder](https://github.com/pxitgit/pxit-tools/wiki/pxit-encoder) takes an user-selected file and converts it into a set of graphic image files. Then open source software (ffmpeg) converts the image files into a video file.  Each image becomes a frame of video.  The resulting video file is burned onto a DVD using open source software. Thus, information in the user-selected file is now stored on the DVD as a sequence of video frames. The advantage of this technique is that the information can be easily broadcast using television.
 
 
 
-From our perspective a television network is a way of transferring images from the encoder to the decoder. We built a table-top television network to demonstrate the end-to-end process.  We use a DVD to deliver video made from the images created by the encoder.
-
-### Create the DVD
-The following programs and scripts convert a user-selected file into a video file on a DVD.
-
-* pxit-encoder - converts a file into a numbered sequence of image files and saves them to a directory that should start out empty
-* targa2video.sh - a script that uses ffmpeg to convert the image sequence into a video file
-* dvdstyler - a program that burns video files onto a DVD  (replace with command line only)
-
-The details are elsewhere in this wiki.  Briefly, we create a video file using images that pxit-encoder generated based the information in a user-selected file. The video file is then stored on a DVD.
 
 ### Table-top Television Network
 The equipment used to create a table-top TV "network" is now described:
