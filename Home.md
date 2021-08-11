@@ -8,10 +8,17 @@ This wiki describes an end-to-end demonstration that uses analog television chan
 Information can be stored in many forms. Software (pxit-encoder) converts the information in a user-selected file into a set of color images. The images are converted to video and burned onto a DVD. The DVD can be played on a device that produces an analog video output which is input to a video modulator producing a television signal on channel 3.
 
 
-A table-top television network, consisting of only a single length of coaxial cable, carries the RF signal from the modulator to a television receive. The receiver converts the RF signal into analog video output that is connected to a capture device. The capture device connects to a USB port on a computer and delivers a stream of digital images. Software (pxit-capture) that converts the image stream back into a copy of pxit-encoder's user-selected file.
+A table-top television network, consisting of only a single length of coaxial cable, carries the RF signal from the modulator to a television receiver. The receiver converts the RF signal into analog video output that is connected to a capture device. The capture device connects to a USB port on a computer and delivers a stream of digital images. Software (pxit-capture) that converts the image stream back into a copy of pxit-encoder's user-selected file.
 
 ### Steps Required to Broadcast Data
-The purpose of pxit technology to transfer information by broadcasting computer files. This can be accomplished by the following steps:
+#### Produce Video
+The purpose of pxit technology to transfer information by broadcasting and receiving computer files that are encoded as video images.  This involves several steps.  First the media (web sites and other digital media) have to be written to a compressed archive, aka a zip file. Then the zip file has to be converted to images and then to video and burned onto a DVD.  
+
+#### Broadcast the Video
+A television station plays the DVD and inputs the video to a modulator.  The modulator takes baseband video as input and converts it into a television signal on an assigned channel. Everyone in the TV reception area or cable network gets the TV program and thus receives the data broadcast.
+
+#### Capture Data from Television
+To capture data one needs a television receiver that produces baseband video.  The baseband is input to a USB capture device that converts the video into a stream of digital images that pxit-capture decodes.
 
 1. pxit-encoder converts a user-selected file into a set of image files.
 2. The image files are converted into a video file.
